@@ -1,0 +1,26 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+
+# Runtime data (may contain personal health information)
+logs/
+storage/uploads/*
+!storage/uploads/.gitkeep
+qdrant_storage/
+
+# Eval run outputs
+evals/results/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
