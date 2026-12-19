@@ -6,8 +6,15 @@ from vectordb.qdrant_service import (
     QdrantService
 )
 
+from qdrant_client.models import (
+    FieldCondition,
+    Filter,
+    MatchValue
+)
+
 from app.core.config import (
-    COLLECTION_NAME
+    COLLECTION_NAME,
+    SCORE_THRESHOLD
 )
 
 from app.core.logger import (
@@ -37,8 +44,13 @@ class Retriever:
         self,
         query,
         session_id,
-        limit=5
+        limit=5,
+        score_threshold=None
     ):
+
+        if score_threshold is None:
+
+            score_threshold = SCORE_THRESHOLD
 
         try:
 
@@ -66,14 +78,27 @@ class Retriever:
 
 
             # =======================================
-            # VECTOR SEARCH
+            # VECTOR SEARCH (scoped to this session)
             # =======================================
+            # The session filter runs inside Qdrant, so the top-k
+            # is taken from this report's chunks only. Filtering
+            # after a global top-k let other uploads crowd them out.
+
+            session_filter = Filter(
+                must=[
+                    FieldCondition(
+                        key="session_id",
+                        match=MatchValue(value=session_id)
+                    )
+                ]
+            )
 
             results = (
                 self.qdrant_service.client
                 .query_points(
                     collection_name=COLLECTION_NAME,
                     query=query_embedding,
+                    query_filter=session_filter,
                     limit=limit
                 )
                 .points
@@ -100,24 +125,12 @@ class Retriever:
                 # SCORE THRESHOLD
                 # -----------------------------------
 
-                if result.score < 0.4:
+                if result.score < score_threshold:
 
                     continue
 
 
                 payload = result.payload
-
-
-                # -----------------------------------
-                # SESSION FILTER
-                # -----------------------------------
-
-                if (
-                    payload["session_id"]
-                    != session_id
-                ):
-
-                    continue
 
 
                 final_results.append({

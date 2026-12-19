@@ -4,7 +4,8 @@ from qdrant_client import QdrantClient
 from qdrant_client.models import (
     VectorParams,
     Distance,
-    PointStruct
+    PointStruct,
+    PayloadSchemaType
 )
 
 from app.core.config import (
@@ -41,6 +42,15 @@ class QdrantService:
                     distance=Distance.COSINE
                 )
             )
+
+        # Index session_id so the per-session filter in the
+        # retriever stays fast as the collection grows.
+        # Safe to call when the index already exists.
+        self.client.create_payload_index(
+            collection_name=COLLECTION_NAME,
+            field_name="session_id",
+            field_schema=PayloadSchemaType.KEYWORD
+        )
 
     def insert_chunks(self, chunks):
 
