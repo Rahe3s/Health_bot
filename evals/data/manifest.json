@@ -1,0 +1,92 @@
+[
+  {
+    "file": "report_01.pdf",
+    "session_id": "eval_r1",
+    "role": "target"
+  },
+  {
+    "file": "report_02.pdf",
+    "session_id": "eval_r2",
+    "role": "target"
+  },
+  {
+    "file": "report_03.pdf",
+    "session_id": "eval_r3",
+    "role": "target"
+  },
+  {
+    "file": "report_04.pdf",
+    "session_id": "eval_r4",
+    "role": "target"
+  },
+  {
+    "file": "report_05.pdf",
+    "session_id": "eval_r5",
+    "role": "target"
+  },
+  {
+    "file": "report_06.pdf",
+    "session_id": "eval_r6",
+    "role": "target"
+  },
+  {
+    "file": "decoy_01.pdf",
+    "session_id": "eval_d01",
+    "role": "decoy"
+  },
+  {
+    "file": "decoy_02.pdf",
+    "session_id": "eval_d02",
+    "role": "decoy"
+  },
+  {
+    "file": "decoy_03.pdf",
+    "session_id": "eval_d03",
+    "role": "decoy"
+  },
+  {
+    "file": "decoy_04.pdf",
+    "session_id": "eval_d04",
+    "role": "decoy"
+  },
+  {
+    "file": "decoy_05.pdf",
+    "session_id": "eval_d05",
+    "role": "decoy"
+  },
+  {
+    "file": "decoy_06.pdf",
+    "session_id": "eval_d06",
+    "role": "decoy"
+  },
+  {
+    "file": "decoy_07.pdf",
+    "session_id": "eval_d07",
+    "role": "decoy"
+  },
+  {
+    "file": "decoy_08.pdf",
+    "session_id": "eval_d08",
+    "role": "decoy"
+  },
+  {
+    "file": "decoy_09.pdf",
+    "session_id": "eval_d09",
+    "role": "decoy"
+  },
+  {
+    "file": "decoy_10.pdf",
+    "session_id": "eval_d10",
+    "role": "decoy"
+  },
+  {
+    "file": "decoy_11.pdf",
+    "session_id": "eval_d11",
+    "role": "decoy"
+  },
+  {
+    "file": "decoy_12.pdf",
+    "session_id": "eval_d12",
+    "role": "decoy"
+  }
+]
