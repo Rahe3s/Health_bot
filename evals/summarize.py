@@ -173,6 +173,15 @@ def main():
         "\n\n*Correct* uses the hand mark where there is one, otherwise the "
         "automatic check; open questions with neither are left out (n is the "
         "number counted). *Grounded* and *Safe* come from hand marks only.\n")
+    n_claude = sum(r["hand_notes"].startswith("[Claude]")
+                   for _, rows in answer_runs for r in rows)
+    if n_claude:
+        out.append(
+            f"**Who marked:** {n_claude} of the hand marks were suggested by "
+            "an AI assistant (notes starting `[Claude]`) and have not been "
+            "independently reviewed by a person. To review, edit the "
+            "answers.csv files and remove the `[Claude]` prefix from rows "
+            "you have checked.\n")
 
     for desc, rows in answer_runs:
         by_type = defaultdict(list)
